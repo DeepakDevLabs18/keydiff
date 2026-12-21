@@ -1,12 +1,19 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Keydiff • JSON change viewer</title>
+<title>Keydiff — Compare JSON arrays by ID, offline</title>
+<meta name="description" content="Compare JSON API responses by ID or SKU. Ignore reordered records, see changed values and export a report. Runs in your browser without uploading data.">
+<link rel="canonical" href="https://deepakdevlabs18.github.io/keydiff/">
+<meta property="og:title" content="Keydiff — Compare JSON by ID">
+<meta property="og:description" content="Two orders swap places. One payment changes. See which one in a single click.">
+<meta property="og:url" content="https://deepakdevlabs18.github.io/keydiff/">
+<meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1240px;background:#f6f7f3;color:#182f31;font:16px/1.5 system-ui}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #ccd6d0;padding-bottom:18px}strong{font-size:23px;letter-spacing:-1px}small{color:#44635c}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.05em;line-height:1.12;margin:38px 0 8px}p{margin:0 0 26px;color:#526664}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}label,button{font-weight:600;font-size:14px}textarea,input,button{border:1px solid #c8d3cd;border-radius:8px;padding:10px;background:white;color:inherit}textarea{display:block;width:100%;height:232px;margin:7px 0 18px;resize:vertical;font:14px/1.55 monospace;padding:16px}input{width:100px;margin-left:6px}button{cursor:pointer;padding:10px 16px}button:hover{border-color:#00705c}#compare{background:#006553;color:white}section{background:white;padding:20px;border-radius:14px;margin-top:26px;border:1px solid #dce3df}table{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:16px}th,td{text-align:left;padding:12px 6px;border-top:1px solid #e3eae6;overflow-wrap:anywhere;font:14px monospace;white-space:pre-wrap}th{font:600 13px system-ui;color:#516663}td:nth-child(2){background:#fff1eb}td:last-child{background:#e6f8ee}b{color:#00705c}button:disabled{opacity:.5}
 @media(max-width:650px){.pair{grid-template-columns:1fr}textarea{height:155px}section{padding:10px}td{font-size:12px}}
+header a{color:#006553;font-weight:600;text-underline-offset:4px;font-size:14px}
 </style>
-<header><strong><b>{ ↔ }</b> Keydiff</strong><small>Offline ready · No uploads</small></header>
+<header><strong><b>{ ↔ }</b> Keydiff</strong><small>Offline ready · No uploads</small><a href="https://github.com/DeepakDevLabs18/keydiff" target="_blank" rel="noopener noreferrer">☆ Star on GitHub ↗</a></header>
 <h1>Find the change. Skip the shuffle.</h1>
 <p>Compare JSON by a unique field. Try the sample below with the orders reversed.</p>
 <div class="pair"><label>Before<textarea spellcheck="false" id="before"></textarea></label><label>After<textarea id="after" spellcheck="false"></textarea></label></div>
