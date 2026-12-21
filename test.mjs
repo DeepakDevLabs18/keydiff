@@ -1,0 +1,14 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const diff=Function(html.split('<script>')[1].split('const el=')[0]+';return diff')();
+const a={id:1}, b={id:2};
+assert.equal(diff([a,b],[b,a],'id').changes.length,0);
+assert.equal(diff([a,b],[b,{id:1,x:2}],'id').changes[0].path,'$["id"=1].x');
+assert.equal(diff([a,a],[a],'id').fallback.length,1);
+assert.equal(diff([a],[{id:"1"}],'id').changes.length,2);
+assert.equal(diff({}, {constructor:null},'id').changes[0].type,'added');
+assert.equal(diff({a:null},{},'id').changes[0].type,'removed');
+assert.equal(diff([a,b],[b,a],'').changes.length,2);
+assert.equal(diff({x:[1]},{x:[2]},'id').fallback[0],'$.x');
+console.log('8 checks passed');
