@@ -2,17 +2,24 @@
 
 **Compare JSON by ID, even when an API returns records in a different order.**
 
-Download [index.html](index.html) using the raw download button and open it in a browser. The entire app lives in that file. No build, dependencies, account or server.
+**[Try the live demo](https://deepakdevlabs18.github.io/keydiff/)** · [Download the offline app](https://github.com/DeepakDevLabs18/keydiff/raw/refs/heads/main/index.html) · [Report a bug](https://github.com/DeepakDevLabs18/keydiff/issues/new)
+
+Two orders swap places. One payment changes. Which order actually changed?
+
+| Match by | What the built-in example reports |
+| --- | --- |
+| Position | 3 changes across two records |
+| `id` | **1 change** — order `101` went from `pending` to `paid` |
 
 ## Try it in 20 seconds
 
-The built-in sample reverses two orders and updates one payment. Compare with the default key and you get one result.
+1. [Open Keydiff](https://deepakdevlabs18.github.io/keydiff/). The example runs automatically.
+2. Clear **Match arrays by** and click **Compare** to see the three differences by position.
+3. Click **Example** to restore ID matching. Try your own API responses with a field like `sku` or `userId`.
 
-| Path | Before | After |
-| --- | --- | --- |
-| `$["id"=101].status` | pending | paid |
+Everything runs in your browser. To work offline, save `index.html` and open it locally. No account, build step or dependencies. **Export JSON** saves a change report. Check it for sensitive values before sharing.
 
-Clear the key and compare again to see what matching by position does. Then paste your own responses, enter a field such as `sku`, and click **Compare**. Export JSON to attach the changes to a bug report. Review the export for sensitive values before sharing.
+If Keydiff helped you debug a response, star the repository to find it again.
 
 ## Matching rules
 
